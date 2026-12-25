@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520">
+<defs>
+ <linearGradient id="ceramic" x2="1" y2="1"><stop stop-color="#222"/><stop offset=".48" stop-color="#080808"/><stop offset="1" stop-color="#333"/></linearGradient>
+ <linearGradient id="reveal" x2="0" y2="1"><stop stop-color="#ffcf5c"/><stop offset=".45" stop-color="#ed679b"/><stop offset="1" stop-color="#386fba"/></linearGradient>
+ <clipPath id="wrap"><path d="M180 145 Q180 120 210 120 H470 Q500 120 500 150 L480 425 Q340 448 200 425Z"/></clipPath>
+</defs>
+<rect width="720" height="520" rx="26" fill="#f3f1e9"/>
+<circle cx="90" cy="110" r="44" fill="#dfe8dc"/><circle cx="640" cy="390" r="65" fill="#e5eadf"/>
+<ellipse cx="350" cy="444" rx="230" ry="24" fill="#c7c8bf" opacity=".45"/>
+<!-- kettle and animated water stream -->
+<g fill="#b9c1c0" stroke="#737e7b" stroke-width="7"><path d="M500 36 Q560 10 616 48 L646 85 L608 116 L550 95Z"/><path d="M500 45 Q480 18 458 30" fill="none" stroke-width="13"/></g>
+<path d="M565 110 Q530 140 405 180" fill="none" stroke="#77c9e8" stroke-width="10" stroke-linecap="round">
+ <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.12;.58;.7;1" dur="6s" repeatCount="indefinite"/>
+ <animate attributeName="stroke-width" values="4;10;10;4;4" dur="6s" repeatCount="indefinite"/>
+</path>
+<!-- mug handle -->
+<path d="M475 195 C625 155 630 390 485 372" fill="none" stroke="#151515" stroke-width="38"/>
+<path d="M475 195 C625 155 630 390 485 372" fill="none" stroke="#555" stroke-width="8"/>
+<!-- mug body -->
+<path d="M180 145 Q180 120 210 120 H470 Q500 120 500 150 L480 425 Q340 448 200 425Z" fill="url(#ceramic)" stroke="#111" stroke-width="8"/>
+<g clip-path="url(#wrap)">
+ <rect x="180" y="120" width="330" height="320" fill="url(#reveal)" opacity="0">
+  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.56;.88;1" dur="6s" repeatCount="indefinite"/>
+ </rect>
+ <g opacity="0">
+  <circle cx="345" cy="282" r="86" fill="#f9d76a"/><path d="M230 380 Q300 275 360 340 T490 360 V445 H180Z" fill="#285d86"/>
+  <path d="M260 360 Q350 215 455 360" fill="none" stroke="#fff" stroke-width="8"/>
+  <text x="345" y="210" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#fff">YOUR DESIGN</text>
+  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.56;.88;1" dur="6s" repeatCount="indefinite"/>
+ </g>
+</g>
+<ellipse cx="340" cy="126" rx="160" ry="19" fill="#151515" stroke="#555" stroke-width="5"/>
+<ellipse cx="340" cy="128" rx="145" ry="11" fill="#f3f1e9"/>
+<path d="M310 110 Q290 82 315 60 M355 110 Q380 80 358 48" fill="none" stroke="#fff" stroke-width="7" opacity=".0">
+ <animate attributeName="opacity" values="0;0;.8;.5;0" dur="6s" repeatCount="indefinite"/>
+</path>
+<text x="360" y="490" text-anchor="middle" fill="#174b35" font-family="Arial" font-size="24" font-weight="bold">ADD HOT WATER • WATCH YOUR DESIGN APPEAR</text>
+</svg>
