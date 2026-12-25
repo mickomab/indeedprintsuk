@@ -45,77 +45,75 @@ footer{background:#08271d;color:#e8f0e9}.footInner{max-width:1220px;margin:auto;
 <div class="cartDrawer" id="cartDrawer"><div class="shade" onclick="closeCart()"></div><aside class="cartPanel"><div class="cartHead"><h2>Your basket</h2><button class="close" onclick="closeCart()" aria-label="Close basket">×</button></div><div class="cartItems" id="cartItems"></div><div class="cartTotal"><div class="totalRow"><span>Subtotal</span><strong id="cartSubtotal">£0.00</strong></div><p class="cartHint">Delivery, artwork preparation and any special finishing charges will be confirmed before production.</p><button class="btn green" style="width:100%" onclick="startCheckout()">Proceed to checkout →</button></div></aside></div>
 <div class="modal" id="checkoutModal"><div class="modalCard"><div class="modalHead"><h2>Checkout & invoice</h2><button class="close" onclick="closeCheckout()" aria-label="Close checkout">×</button></div><div id="checkoutFormWrap"><p class="small">Enter your details to create an order summary and invoice. Your order is not confirmed until payment and artwork/proof details have been checked with our team.</p><form id="checkoutForm" class="checkoutGrid"><label class="field">Full name<input name="name" autocomplete="name" required></label><label class="field">Email address<input name="email" type="email" autocomplete="email" required></label><label class="field">Phone number<input name="phone" autocomplete="tel" required></label><label class="field">Postcode<input name="postcode" autocomplete="postal-code" required></label><label class="field full">Delivery address<textarea name="address" autocomplete="street-address" required></textarea></label><label class="field full">Personalisation / order notes<textarea name="notes" placeholder="Sizes, colours, names, print placement, artwork details..."></textarea></label><label class="field full">Artwork upload (optional)<input name="artwork" type="file" accept="image/*,.pdf,.svg,.ai,.eps" multiple></label><div class="full"><button class="btn" type="submit">Generate my invoice →</button></div></form></div><div class="invoice" id="invoice"></div></div></div>
 <script>
+const CHECKOUT_API="https://indeedprintsuk-checkout.mickomab.workers.dev/api/create-checkout-session";
 const PRODUCTS=[
-{id:"hoodie",name:"Custom Hoodie",category:"apparel",price:30,image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",desc:"Personalised printed hoodie. Add your preferred size, colour and design."},
-{id:"tshirt",name:"Custom T-shirt",category:"apparel",price:20,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",desc:"Everyday custom T-shirt printing for people, teams and businesses."},
-{id:"jumper",name:"Custom Jumper",category:"apparel",price:25,image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",desc:"Comfortable personalised jumper for events, teams and gifts."},
-{id:"magicmug",name:"Magic Mug Cup",category:"mugs",price:16,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=80",desc:"Colour-changing personalised mug. Your design appears with a hot drink."},
-{id:"mug",name:"Ordinary Mug Cup",category:"mugs",price:12,image:"https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=700&q=80",desc:"Classic personalised ceramic mug for photos, messages and logos."},
-{id:"pen",name:"Customised Pen",category:"gifts",price:null,image:"https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=700&q=80",desc:"Branded pens for businesses, events, giveaways and promotions."},
-{id:"gift",name:"Personalised Gift Item",category:"gifts",price:null,image:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80",desc:"Thoughtful custom gifts for celebrations, clients and special occasions."},
-{id:"cap",name:"Branded Cap",category:"apparel",price:null,image:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80",desc:"Custom caps for teams, businesses, clubs and merchandise ranges."}
+{id:"hoodie",name:"Custom Hoodie",category:"apparel",price:30,image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",desc:"Personalised printed hoodie. Add your preferred size, colour and design."},
+{id:"tshirt",name:"Custom T-shirt",category:"apparel",price:20,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",desc:"Custom T-shirt printing for people, teams and businesses."},
+{id:"jumper",name:"Custom Jumper",category:"apparel",price:25,image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85",desc:"Comfortable personalised jumper for events, teams and gifts."},
+{id:"magicmug",name:"Magic Mug Cup",category:"mugs",price:16,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85",desc:"Colour-changing personalised mug. Your design appears with a hot drink."},
+{id:"mug",name:"Ordinary Mug Cup",category:"mugs",price:12,image:"https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=900&q=85",desc:"Classic personalised ceramic mug for photos, messages and logos."},
+{id:"pen",name:"Customised Pen",category:"gifts",price:null,image:"https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=900&q=85",desc:"Branded pens for businesses, events, giveaways and promotions."},
+{id:"gift",name:"Personalised Gift Item",category:"gifts",price:null,image:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=85",desc:"Thoughtful custom gifts for clients and special occasions."},
+{id:"cap",name:"Branded Cap",category:"apparel",price:null,image:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85",desc:"Custom caps for teams, businesses, clubs and merchandise ranges."}
 ];
 let cart=[];
 const money=n=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(n);
-function renderProducts(filter = "all") {
-  const grid = document.getElementById("productGrid");
-  grid.innerHTML = "";
-
-  PRODUCTS
-    .filter(p => filter === "all" || p.category === filter)
-    .forEach(p => {
-      const card = document.createElement("article");
-      card.className = "product";
-
-      card.innerHTML = `
-        <div class="productImg">
-          <img loading="lazy" src="${p.image}" alt="${p.name}">
-          <span class="pill">
-            ${p.price === null ? "QUOTE ON REQUEST" : "POPULAR"}
-          </span>
-        </div>
-        <div class="productInfo">
-          <h3>${p.name}</h3>
-          <p>${p.desc}</p>
-          <div class="productBottom">
-            <span class="price">
-              ${p.price === null ? "Ask us" : money(p.price)}
-            </span>
-            <button class="addBtn" type="button">
-              ${p.price === null ? "Enquire" : "Add to basket +"}
-            </button>
-          </div>
-        </div>
-      `;
-
-      const button = card.querySelector(".addBtn");
-
-      button.addEventListener("click", () => {
-        if (p.price === null) {
-          requestQuote(p.name);
-        } else {
-          addToCart(p.id);
-        }
-      });
-
-      grid.appendChild(card);
-    });
+function renderProducts(filter="all"){
+ const grid=document.getElementById("productGrid");grid.replaceChildren();
+ PRODUCTS.filter(p=>filter==="all"||p.category===filter).forEach(p=>{
+  const card=document.createElement("article");card.className="product reveal";
+  card.innerHTML=`<div class="productImg"><img loading="lazy" src="${p.image}" alt="${p.name}"><span class="pill">${p.price===null?"QUOTE ON REQUEST":"POPULAR"}</span></div><div class="productInfo"><h3>${p.name}</h3><p>${p.desc}</p><div class="productBottom"><span class="price">${p.price===null?"Ask us":money(p.price)}</span><button class="addBtn" type="button">${p.price===null?"Request quote":"Add to Basket +"}</button></div></div>`;
+  card.querySelector("button").addEventListener("click",()=>p.price===null?requestQuote(p.name):addToCart(p.id));grid.append(card);
+ });
 }
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.filter)}));
-function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();openCart()}
-function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0);document.getElementById("cartSubtotal").textContent=money(cart.reduce((a,b)=>a+b.price*b.qty,0));const box=document.getElementById("cartItems");if(!cart.length){box.innerHTML='<div class="empty">Your basket is empty.<br><br>Choose something lovely from the shop.</div>';return}box.innerHTML=cart.map(p=>'<div class="cartLine"><img src="'+p.image+'" alt=""><div><h4>'+p.name+'</h4><small>'+money(p.price)+' each</small><div class="qty"><button onclick="changeQty(\\''+p.id+'\\',-1)">−</button><b>'+p.qty+'</b><button onclick="changeQty(\\''+p.id+'\\',1)">+</button></div></div><button class="remove" onclick="removeItem(\\''+p.id+'\\')">Remove</button></div>').join("")}
-function changeQty(id,n){const p=cart.find(x=>x.id===id);if(p){p.qty+=n;if(p.qty<1)cart=cart.filter(x=>x.id!==id)}updateCart()}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
-function openCart(){document.getElementById("cartDrawer").classList.add("open")}function closeCart(){document.getElementById("cartDrawer").classList.remove("open")}
-function startCheckout(){if(!cart.length){alert("Your basket is empty. Please add a product first.");return}closeCart();document.getElementById("invoice").classList.remove("show");document.getElementById("checkoutFormWrap").style.display="block";document.getElementById("checkoutModal").classList.add("open")}
-function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
-function requestQuote(product){document.querySelector('#quoteForm [name="service"]').value=product;document.getElementById("quote").scrollIntoView({behavior:"smooth"});}
-function makeOrderId(){return "IPUK-"+Date.now().toString().slice(-8)}
-document.getElementById("checkoutForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length)return;const f=new FormData(e.currentTarget);const order=makeOrderId();const total=cart.reduce((a,b)=>a+b.price*b.qty,0);const rows=cart.map(p=>'<tr><td>'+p.name+'</td><td>'+p.qty+'</td><td class="right">'+money(p.price)+'</td><td class="right">'+money(p.price*p.qty)+'</td></tr>').join("");const invoice=document.getElementById("invoice");invoice.innerHTML='<div class="invoiceHead"><div><h3>INDEED PRINTS UK</h3><small>Let’s Make Your Dream Designs a Reality!<br>info@indeedprintsuk.co.uk</small></div><div style="text-align:right"><b>INVOICE</b><br><small>'+order+'<br>'+new Date().toLocaleDateString("en-GB")+'</small></div></div><p style="font-size:12px;line-height:1.7"><b>Bill to:</b><br>'+escapeHtml(f.get("name"))+'<br>'+escapeHtml(f.get("email"))+'<br>'+escapeHtml(f.get("phone"))+'<br>'+escapeHtml(f.get("address"))+'<br>'+escapeHtml(f.get("postcode"))+'</p><table><thead><tr><th>Item</th><th>Qty</th><th class="right">Unit</th><th class="right">Total</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td colspan="3" class="right"><b>Order total</b></td><td class="right"><b>'+money(total)+'</b></td></tr></tfoot></table><div class="bankBox"><b>Bank transfer payment details</b><br>Account name: Please use the beneficiary name displayed by your bank<br>Account number: 38327365<br>Sort code: 04-00-05<br><b>Payment reference: '+order+'</b></div><div class="payNotice">Please use your invoice number as the payment reference. This invoice is a payment request, not confirmation that funds have cleared. Production begins only after payment is verified and the final artwork/proof is approved. Delivery and any additional charges will be confirmed separately if applicable.</div><p style="font-size:11px;margin-top:15px"><b>Order notes:</b> '+escapeHtml(f.get("notes")||"None supplied")+'</p><div class="invoiceActions noPrint"><button class="btn green" onclick="window.print()">Print / Save PDF</button><button class="btn" onclick="sendOrderWhatsApp(\\''+order+'\\')">Send order to WhatsApp</button></div>';document.getElementById("checkoutFormWrap").style.display="none";invoice.classList.add("show");invoice.dataset.order=order;invoice.dataset.total=total;invoice.dataset.customer=f.get("name");});
-function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function sendOrderWhatsApp(order){const total=document.getElementById("invoice").dataset.total;const customer=document.getElementById("invoice").dataset.customer;const text="Hello Indeed Prints UK. I have generated invoice "+order+" for "+customer+". Order total: "+money(Number(total))+". Please confirm receipt and next steps.";window.open("https://wa.me/447443398053?text="+encodeURIComponent(text),"_blank","noopener")}
-document.getElementById("quoteForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const body=["Indeed Prints UK — quotation request","Name: "+f.get("name"),"Email: "+f.get("email"),"Service: "+f.get("service"),"Quantity/size: "+(f.get("quantity")||"Not specified"),"Details: "+(f.get("details")||"Not specified")].join("\\n");document.getElementById("quoteStatus").textContent="Opening your email app with the quotation request.";window.location.href="mailto:info@indeedprintsuk.co.uk?subject="+encodeURIComponent("Printing quotation request — "+f.get("service"))+"&body="+encodeURIComponent(body)});
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===btn));renderProducts(btn.dataset.filter)}));
+function addToCart(id){const p=PRODUCTS.find(x=>x.id===id&&x.price!==null);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});updateCart();openCart();}
+function changeQty(id,delta){const p=cart.find(x=>x.id===id);if(!p)return;p.qty+=delta;if(p.qty<1)cart=cart.filter(x=>x.id!==id);updateCart();}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart();}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((n,p)=>n+p.qty,0);
+ document.getElementById("cartSubtotal").textContent=money(cart.reduce((n,p)=>n+p.price*p.qty,0));
+ const box=document.getElementById("cartItems");box.replaceChildren();
+ if(!cart.length){box.innerHTML='<div class="empty">Your basket is empty.<br><br>Choose a product from the shop to get started.</div>';return;}
+ cart.forEach(p=>{
+  const row=document.createElement("div");row.className="cartLine";
+  const img=document.createElement("img");img.src=p.image;img.alt=p.name;
+  const info=document.createElement("div");info.innerHTML=`<h4>${p.name}</h4><small>${money(p.price)} each</small>`;
+  const qty=document.createElement("div");qty.className="qty";
+  const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.onclick=()=>changeQty(p.id,-1);
+  const count=document.createElement("b");count.textContent=p.qty;
+  const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.onclick=()=>changeQty(p.id,1);
+  qty.append(minus,count,plus);info.append(qty);
+  const remove=document.createElement("button");remove.className="remove";remove.type="button";remove.textContent="Remove";remove.onclick=()=>removeItem(p.id);
+  row.append(img,info,remove);box.append(row);
+ });
+}
+function openCart(){document.getElementById("cartDrawer").classList.add("open");document.body.style.overflow="hidden";}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.body.style.overflow="";}
+function startCheckout(){if(!cart.length){alert("Your basket is empty. Please add a product first.");return;}closeCart();document.getElementById("checkoutFormWrap").style.display="block";document.getElementById("invoice").classList.remove("show");document.getElementById("checkoutModal").classList.add("open");document.body.style.overflow="hidden";}
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open");document.body.style.overflow="";}
+function requestQuote(product){document.getElementById("quote").scrollIntoView({behavior:"smooth"});document.querySelector('#quoteForm [name="details"]').value="I am interested in: "+product;}
+document.getElementById("checkoutForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!cart.length)return;
+ const button=e.currentTarget.querySelector('button[type="submit"]'),old=button.textContent;button.disabled=true;button.textContent="Connecting securely to Stripe…";
+ try{
+  const email=new FormData(e.currentTarget).get("email");
+  const response=await fetch(CHECKOUT_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(p=>({id:p.id,quantity:p.qty})),customer:{email}})});
+  const result=await response.json();if(!response.ok)throw new Error(result.detail||result.error||"Checkout could not be started.");
+  if(!result.url)throw new Error("Stripe did not return a checkout link.");
+  window.location.assign(result.url);
+ }catch(err){alert("We couldn't start checkout: "+err.message+"\nPlease try again or contact info@indeedprintsuk.co.uk.");button.disabled=false;button.textContent=old;}
+});
+document.getElementById("quoteForm").addEventListener("submit",e=>{
+ e.preventDefault();const f=new FormData(e.currentTarget);
+ const body=["Indeed Prints UK — quotation request","Name: "+f.get("name"),"Email: "+f.get("email"),"Service: "+f.get("service"),"Quantity/size: "+(f.get("quantity")||"Not specified"),"Details: "+(f.get("details")||"Not specified")].join("\n");
+ document.getElementById("quoteStatus").textContent="Opening your email app with the quotation request.";
+ location.href="mailto:info@indeedprintsuk.co.uk?subject="+encodeURIComponent("Printing quotation request — "+f.get("service"))+"&body="+encodeURIComponent(body);
+});
 document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
+const payment=new URLSearchParams(location.search).get("payment");
+if(payment==="success"||payment==="cancelled"){const n=document.createElement("div");n.style.cssText="padding:14px;text-align:center;font-weight:700;background:#eaf3e9;color:#103d2c";n.textContent=payment==="success"?"Thank you. Stripe has returned you to Indeed Prints UK. We will verify your payment and follow up with your order details.":"Checkout was cancelled. Your basket is still available.";document.querySelector("main").prepend(n);history.replaceState({},document.title,location.pathname);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeCheckout();}});
 </script>
 <style>@media print{body *{visibility:hidden!important}.invoice,.invoice *{visibility:visible!important}.invoice{display:block!important;position:absolute;inset:0;width:100%;border:0;margin:0;padding:10mm}.noPrint{display:none!important}@page{size:A4;margin:12mm}}</style>
 </body></html>
