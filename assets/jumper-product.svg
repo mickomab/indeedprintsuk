@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-labelledby="t d">
+<title id="t">Custom printed crew-neck jumper</title><desc id="d">A realistic forest-green crew-neck sweatshirt displayed front-facing on a warm neutral studio background, with a small gold and red Indeed Prints UK chest print.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f8f7f2"/><stop offset="1" stop-color="#e7e8e1"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#092f22"/><stop offset=".22" stop-color="#15543c"/><stop offset=".55" stop-color="#1c6247"/><stop offset=".82" stop-color="#124631"/><stop offset="1" stop-color="#082b20"/></linearGradient>
+ <linearGradient id="sleeve" x2="1" y2=".2"><stop stop-color="#0b3526"/><stop offset=".5" stop-color="#1a5b41"/><stop offset="1" stop-color="#0a3023"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+ <pattern id="knit" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1 0V7 M4 0V7" stroke="#fff" stroke-opacity=".045" stroke-width="1"/></pattern>
+</defs>
+<rect width="900" height="650" fill="url(#bg)"/><circle cx="120" cy="120" r="85" fill="#fff" opacity=".4"/><circle cx="780" cy="500" r="120" fill="#d8e1d7" opacity=".28"/>
+<ellipse cx="450" cy="580" rx="300" ry="34" fill="#5e675f" opacity=".2" filter="url(#shadow)"/>
+<!-- sleeves -->
+<path d="M290 155 L215 183 Q180 195 160 240 L88 430 Q75 465 110 482 L184 512 Q215 525 232 490 L315 315Z" fill="url(#sleeve)" stroke="#0b3325" stroke-width="7"/>
+<path d="M610 155 L685 183 Q720 195 740 240 L812 430 Q825 465 790 482 L716 512 Q685 525 668 490 L585 315Z" fill="url(#sleeve)" stroke="#0b3325" stroke-width="7"/>
+<!-- torso -->
+<path d="M300 145 Q340 118 385 112 Q450 150 515 112 Q560 118 600 145 L650 510 Q655 545 620 550 Q450 570 280 550 Q245 545 250 510Z" fill="url(#cloth)" stroke="#092f22" stroke-width="7"/>
+<path d="M300 145 Q340 118 385 112 Q450 150 515 112 Q560 118 600 145 L650 510 Q655 545 620 550 Q450 570 280 550 Q245 545 250 510Z" fill="url(#knit)"/>
+<!-- neck ribbing -->
+<path d="M370 116 Q450 176 530 116 Q520 190 450 198 Q380 190 370 116Z" fill="#0b3527" stroke="#092b20" stroke-width="6"/>
+<path d="M385 127 Q450 176 515 127" fill="none" stroke="#4b8069" stroke-width="5" opacity=".7"/>
+<!-- cuffs and hem -->
+<path d="M95 431 L205 476 L185 523 Q145 526 104 496 Q78 480 95 431Z" fill="#0b3829" stroke="#092b20" stroke-width="6"/>
+<path d="M805 431 L695 476 L715 523 Q755 526 796 496 Q822 480 805 431Z" fill="#0b3829" stroke="#092b20" stroke-width="6"/>
+<path d="M267 518 Q450 545 633 518 L627 558 Q450 583 273 558Z" fill="#0a3527" stroke="#082c20" stroke-width="5"/>
+<g stroke="#79a28e" stroke-opacity=".4" stroke-width="2" fill="none"><path d="M285 527 Q450 551 615 527"/><path d="M112 470 L185 500 M788 470 L715 500"/><path d="M330 210 Q350 250 338 300 M570 210 Q550 250 562 300"/></g>
+<!-- subtle chest mark -->
+<g transform="translate(450 290)">
+ <path d="M-45 -10 C-66 -37 -96 -12 -80 12 C-69 29 -44 43 0 66 C44 43 69 29 80 12 C96 -12 66 -37 45 -10 C24 -31 -24 -31 -45 -10Z" fill="#e9bd55"/>
+ <path d="M-45 0 Q-18 -20 0 5 Q18 -20 45 0" fill="none" stroke="#fff" stroke-width="5"/>
+ <text x="0" y="93" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" letter-spacing="1.5" fill="#fff">INDEED PRINTS</text>
+</g>
+<text x="450" y="620" text-anchor="middle" fill="#174b35" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" letter-spacing="4">CUSTOM CREW-NECK JUMPER</text>
+</svg>
