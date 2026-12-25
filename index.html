@@ -57,7 +57,50 @@ const PRODUCTS=[
 ];
 let cart=[];
 const money=n=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(n);
-function renderProducts(filter="all"){const grid=document.getElementById("productGrid");grid.innerHTML="";PRODUCTS.filter(p=>filter==="all"||p.category===filter).forEach(p=>{const card=document.createElement("article");card.className="product";card.innerHTML='<div class="productImg"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'"><span class="pill">'+(p.price===null?"QUOTE ON REQUEST":"POPULAR")+'</span></div><div class="productInfo"><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="productBottom"><span class="price">'+(p.price===null?"Ask us":money(p.price))+'</span><button class="addBtn" '+(p.price===null?'onclick="requestQuote(\\''+p.name+'\\')"':'onclick="addToCart(\\''+p.id+'\\')"')+'>'+(p.price===null?"Enquire":"Add +")+'</button></div></div>';grid.appendChild(card)});}
+function renderProducts(filter = "all") {
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+
+  PRODUCTS
+    .filter(p => filter === "all" || p.category === filter)
+    .forEach(p => {
+      const card = document.createElement("article");
+      card.className = "product";
+
+      card.innerHTML = `
+        <div class="productImg">
+          <img loading="lazy" src="${p.image}" alt="${p.name}">
+          <span class="pill">
+            ${p.price === null ? "QUOTE ON REQUEST" : "POPULAR"}
+          </span>
+        </div>
+        <div class="productInfo">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="productBottom">
+            <span class="price">
+              ${p.price === null ? "Ask us" : money(p.price)}
+            </span>
+            <button class="addBtn" type="button">
+              ${p.price === null ? "Enquire" : "Add to basket +"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      const button = card.querySelector(".addBtn");
+
+      button.addEventListener("click", () => {
+        if (p.price === null) {
+          requestQuote(p.name);
+        } else {
+          addToCart(p.id);
+        }
+      });
+
+      grid.appendChild(card);
+    });
+}
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.filter)}));
 function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();openCart()}
 function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0);document.getElementById("cartSubtotal").textContent=money(cart.reduce((a,b)=>a+b.price*b.qty,0));const box=document.getElementById("cartItems");if(!cart.length){box.innerHTML='<div class="empty">Your basket is empty.<br><br>Choose something lovely from the shop.</div>';return}box.innerHTML=cart.map(p=>'<div class="cartLine"><img src="'+p.image+'" alt=""><div><h4>'+p.name+'</h4><small>'+money(p.price)+' each</small><div class="qty"><button onclick="changeQty(\\''+p.id+'\\',-1)">−</button><b>'+p.qty+'</b><button onclick="changeQty(\\''+p.id+'\\',1)">+</button></div></div><button class="remove" onclick="removeItem(\\''+p.id+'\\')">Remove</button></div>').join("")}
