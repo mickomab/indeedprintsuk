@@ -50,8 +50,8 @@ const PRODUCTS=[
 {id:"hoodie",name:"Custom Hoodie",category:"apparel",price:30,image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",desc:"Personalised printed hoodie. Add your preferred size, colour and design."},
 {id:"tshirt",name:"Custom T-shirt",category:"apparel",price:20,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",desc:"Custom T-shirt printing for people, teams and businesses."},
 {id:"jumper",name:"Custom Jumper",category:"apparel",price:25,image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85",desc:"Comfortable personalised jumper for events, teams and gifts."},
-{id:"magicmug",name:"Magic Mug Cup",category:"mugs",price:16,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85",desc:"Colour-changing personalised mug. Your design appears with a hot drink."},
-{id:"mug",name:"Ordinary Mug Cup",category:"mugs",price:12,image:"https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=900&q=85",desc:"Classic personalised ceramic mug for photos, messages and logos."},
+{id:"magicmug",name:"Magic Mug Cup",category:"mugs",price:16,image:"https://wbpcorporation.com/images/color-mug-change.jpg",desc:"Colour-changing personalised mug. Your design appears with a hot drink."},
+{id:"mug",name:"Ordinary Mug Cup",category:"mugs",price:12,image:"https://reklamajandek.hu/keramiabogre-feher--47006--hd.jpg",desc:"Classic personalised ceramic mug for photos, messages and logos."},
 {id:"pen",name:"Customised Pen",category:"gifts",price:null,image:"https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=900&q=85",desc:"Branded pens for businesses, events, giveaways and promotions."},
 {id:"gift",name:"Personalised Gift Item",category:"gifts",price:null,image:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=85",desc:"Thoughtful custom gifts for clients and special occasions."},
 {id:"cap",name:"Branded Cap",category:"apparel",price:null,image:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85",desc:"Custom caps for teams, businesses, clubs and merchandise ranges."}
@@ -61,7 +61,7 @@ const money=n=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).
 function renderProducts(filter="all"){
  const grid=document.getElementById("productGrid");grid.replaceChildren();
  PRODUCTS.filter(p=>filter==="all"||p.category===filter).forEach(p=>{
-  const card=document.createElement("article");card.className="product reveal";
+  const card=document.createElement("article");card.className="product reveal slide-in";
   card.innerHTML=`<div class="productImg"><img loading="lazy" src="${p.image}" alt="${p.name}"><span class="pill">${p.price===null?"QUOTE ON REQUEST":"POPULAR"}</span></div><div class="productInfo"><h3>${p.name}</h3><p>${p.desc}</p><div class="productBottom"><span class="price">${p.price===null?"Ask us":money(p.price)}</span><button class="addBtn" type="button">${p.price===null?"Request quote":"Add to Basket +"}</button></div></div>`;
   card.querySelector("button").addEventListener("click",()=>p.price===null?requestQuote(p.name):addToCart(p.id));grid.append(card);
  });
@@ -116,4 +116,15 @@ if(payment==="success"||payment==="cancelled"){const n=document.createElement("d
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeCheckout();}});
 </script>
 <style>@media print{body *{visibility:hidden!important}.invoice,.invoice *{visibility:visible!important}.invoice{display:block!important;position:absolute;inset:0;width:100%;border:0;margin:0;padding:10mm}.noPrint{display:none!important}@page{size:A4;margin:12mm}}</style>
+<style>
+/* Gentle horizontal entrance for product cards when the shop is filtered */
+@keyframes productSlideIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.product.slide-in { animation: productSlideIn .48s cubic-bezier(.2,.75,.25,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .product.slide-in { animation: none; }
+}
+</style>
 </body></html>
