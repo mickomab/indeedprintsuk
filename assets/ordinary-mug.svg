@@ -1,1 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc"><title id="title">Indeed Prints UK ordinary ceramic mug</title><desc id="desc">Glossy white ceramic mug with a green and gold personalised print.</desc><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#faf7f0"/><stop offset="1" stop-color="#e8dfd1"/></linearGradient><linearGradient id="ceramic" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f4f4ef"/><stop offset="1" stop-color="#d8ddd7"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f4d57c"/><stop offset="1" stop-color="#b98722"/></linearGradient></defs><rect width="640" height="480" fill="url(#bg)"/><circle cx="90" cy="95" r="55" fill="#5c8a5a" opacity=".14"/><circle cx="125" cy="72" r="35" fill="#477b4b" opacity=".12"/><ellipse cx="302" cy="390" rx="230" ry="27" fill="#6c6255" opacity=".18"/><path d="M438 165 C545 140 570 205 560 285 C550 365 490 365 430 330" fill="none" stroke="#c9cec8" stroke-width="38"/><path d="M443 185 C514 169 535 213 527 280 C521 327 483 335 437 309" fill="none" stroke="#fdfdf9" stroke-width="20"/><path d="M145 140 Q145 118 170 118 H425 Q450 118 450 143 L432 355 Q430 385 400 385 H195 Q165 385 162 355Z" fill="url(#ceramic)" stroke="#d4d9d3" stroke-width="4"/><path d="M157 140 Q300 125 440 140" fill="none" stroke="#fff" stroke-width="9"/><path d="M177 170 L305 170 L435 290 L435 360 L330 360 L177 245Z" fill="url(#gold)"/><path d="M160 270 Q260 180 352 260 L352 385 H160Z" fill="#10523a"/><path d="M310 120 H450 V230 L380 300 L310 230Z" fill="#0b3c2b"/><path d="M180 270 Q265 195 348 260" fill="none" stroke="#fff" stroke-width="8"/><path d="M160 355 Q290 380 430 355" fill="none" stroke="#d5d9d3" stroke-width="4"/><text x="300" y="440" text-anchor="middle" fill="#103d2c" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">YOUR DESIGN. YOUR MUG.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-labelledby="title desc">
+<title id="title">Indeed Prints UK personalised ordinary ceramic mug</title>
+<desc id="desc">A realistic glossy white ceramic mug with the Indeed Prints UK colourful heart logo and brand name printed on the front, on a clean warm studio background.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#fbfaf6"/><stop offset="1" stop-color="#e9e7df"/></linearGradient>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#d9dedc"/><stop offset=".16" stop-color="#fff"/><stop offset=".52" stop-color="#fff"/><stop offset=".82" stop-color="#f4f5f2"/><stop offset="1" stop-color="#cbd1ce"/></linearGradient>
+ <linearGradient id="handle" x2="1" y2="0"><stop stop-color="#c4cbc8"/><stop offset=".35" stop-color="#fff"/><stop offset=".7" stop-color="#f5f6f3"/><stop offset="1" stop-color="#aeb8b4"/></linearGradient>
+ <linearGradient id="pink" x2="1" y2="1"><stop stop-color="#f5c52b"/><stop offset=".5" stop-color="#ef3d8d"/><stop offset="1" stop-color="#1459a8"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+ <clipPath id="print"><path d="M270 215 Q450 195 630 215 L610 500 Q450 530 290 500Z"/></clipPath>
+</defs>
+<rect width="900" height="650" fill="url(#bg)"/>
+<circle cx="120" cy="120" r="85" fill="#d9e5d9" opacity=".38"/><circle cx="780" cy="500" r="105" fill="#d9e5d9" opacity=".3"/>
+<ellipse cx="455" cy="545" rx="300" ry="42" fill="#777d78" opacity=".23" filter="url(#shadow)"/>
+<!-- handle behind the cup -->
+<path d="M605 240 C790 190 825 315 795 420 C775 495 700 515 600 470" fill="none" stroke="#b8c0bd" stroke-width="92" stroke-linecap="round"/>
+<path d="M605 240 C790 190 825 315 795 420 C775 495 700 515 600 470" fill="none" stroke="url(#handle)" stroke-width="72" stroke-linecap="round"/>
+<path d="M617 256 C750 224 778 322 758 407" fill="none" stroke="#fff" stroke-width="9" opacity=".8"/>
+<!-- cup body -->
+<path d="M235 185 Q235 155 275 155 H625 Q665 155 665 190 L635 495 Q630 535 590 540 H310 Q270 535 265 495Z" fill="url(#body)" stroke="#cbd1ce" stroke-width="4"/>
+<ellipse cx="450" cy="184" rx="214" ry="31" fill="#f5f6f3" stroke="#d2d8d4" stroke-width="4"/>
+<ellipse cx="450" cy="184" rx="193" ry="17" fill="#e4e8e5"/>
+<path d="M253 208 Q265 390 282 492" fill="none" stroke="#fff" stroke-width="12" opacity=".8"/>
+<path d="M641 210 Q632 390 615 492" fill="none" stroke="#c6ceca" stroke-width="9" opacity=".55"/>
+<!-- printed branding -->
+<g clip-path="url(#print)">
+ <rect x="270" y="210" width="360" height="320" fill="#fff"/>
+ <path d="M385 280 C340 230 290 280 320 326 C340 357 390 383 450 420 C510 383 560 357 580 326 C610 280 560 230 515 280 C490 245 410 245 385 280Z" fill="url(#pink)"/>
+ <path d="M352 305 Q410 265 452 322 Q492 270 548 304" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+ <text x="450" y="432" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="52" font-weight="800" letter-spacing="1" fill="#123d78">INDEED</text>
+ <text x="450" y="485" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="800" letter-spacing="1" fill="#df2851">PRINTS UK</text>
+ <path d="M330 507 Q450 475 570 507" fill="none" stroke="#d5ad37" stroke-width="7" stroke-linecap="round"/>
+</g>
+<path d="M280 524 Q450 555 620 524" fill="none" stroke="#d9dedb" stroke-width="4"/>
+<text x="450" y="610" text-anchor="middle" fill="#174b35" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" letter-spacing="4">YOUR DESIGN. YOUR MUG.</text>
+</svg>
